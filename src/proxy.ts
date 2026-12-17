@@ -16,7 +16,7 @@ export async function proxy(req: NextRequest) {
     },
   });
   const { data: { user } } = await db.auth.getUser();
-  const open = /^\/(login|signup|api\/auth)/.test(req.nextUrl.pathname);
+  const open = /^\/(login|signup|api\/auth|api\/health)/.test(req.nextUrl.pathname);
   if (!user && !open) {
     if (req.nextUrl.pathname.startsWith("/api")) return NextResponse.json({ message: "Please sign in again." }, { status: 401 });
     return NextResponse.redirect(new URL("/login", req.url));

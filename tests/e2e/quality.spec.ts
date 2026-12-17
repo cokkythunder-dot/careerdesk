@@ -22,3 +22,11 @@ test("the staff list loads within 3 seconds with 200 applications", async ({ pag
   const s = await signUp(p, "Staff", fresh("s")); makeStaff(s); const t = Date.now(); await p.goto("/staff/applications"); await expect(p.getByText("Role 200").locator("visible=true")).toBeVisible(); const ms = Date.now() - t;
   query(`delete from applications where user_id = (select id from users where email = '${u}')`); console.log(`staff list: ${ms} ms`); expect(ms).toBeLessThan(3000);
 });
+
+test("the health check answers without signing in and shows no user data", async ({ request }) => {
+  const r = await request.get("/api/health");
+  expect(r.status()).toBe(200);
+  const body = await r.json();
+  expect(body).toMatchObject({ status: "ok", checks: { auth: "ok", database: "ok" } });
+  expect(Object.keys(body).sort()).toEqual(["checks", "responseMs", "status", "time", "version"]);
+});
