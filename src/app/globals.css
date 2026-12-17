@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Colours and sizes measured from the CareerDesk Figma file. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-page: #f5f6fa; --color-line: #dfe1e8; --color-field: #a3a9b8;
+  --color-ink: #1a2233; --color-muted: #586070; --color-brand: #2446d0; --color-brand-dark: #1b37a8;
+  --breakpoint-desk: 56rem;
+}
+@layer base {
+  body { @apply bg-page text-[15px] leading-snug text-ink antialiased; overflow-wrap: anywhere; }
+  h1 { @apply text-[22px] leading-tight font-bold desk:text-[28px]; }
+  h2 { @apply text-base font-semibold; }
+  button, summary, label:has(input[type="file"]) { cursor: pointer; }
+  .grid > *, .flex > * { min-width: 0; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+}
+@layer components {
+  .card { @apply min-w-0 rounded-[14px] border border-line bg-white p-4 desk:p-6; }
+  .label { @apply mb-1.5 block text-[13px] font-semibold; }
+  .input { @apply block min-h-11 w-full rounded-lg border border-field bg-white px-3 py-2.5 text-[15px] placeholder:text-muted read-only:bg-page read-only:text-muted; }
+  .input:is(select, [type="date"]) { @apply read-only:bg-white read-only:text-ink; }
+  .btn { @apply inline-flex shrink-0 min-h-11 items-center justify-center rounded-lg border border-brand bg-brand px-5 text-center text-[15px] font-semibold text-white hover:border-brand-dark hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-line { @apply inline-flex shrink-0 min-h-9 items-center justify-center rounded-lg border border-brand bg-white px-5 text-center text-[15px] font-semibold text-brand hover:bg-[#eef2ff] disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-text { @apply inline-flex shrink-0 min-h-9 items-center px-1 text-sm font-semibold text-brand hover:underline disabled:opacity-60; }
+  .sub { @apply text-sm text-muted; }
+  .link { @apply font-semibold text-brand hover:underline; }
+  .badge { @apply inline-flex max-w-full shrink-0 items-center rounded-full px-2.5 py-1 text-xs leading-tight font-semibold; }
+}
