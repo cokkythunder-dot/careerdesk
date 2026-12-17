@@ -38,6 +38,7 @@ async function addUser({ email, password, data, user_metadata }) {
 const signedIn = async (u) => { await sql`update auth.users set last_sign_in_at = now() where id = ${u.id}`; return session(u); };
 
 async function auth(m, p, url, body, token) {
+  if (p === "/health") return { name: "GoTrue", description: "local stand-in" };
   if (p === "/signup" && m === "POST") return signedIn(await addUser(body));
   if (p === "/token") {
     if (url.searchParams.get("grant_type") === "password") {
