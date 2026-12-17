@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Local test services only. These are not real keys.
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: local-anon-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install packages
+        run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Start the test database
+        run: npm run local:db
+      - name: Start the test services
+        run: |
+          nohup npm run local:services > services.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://127.0.0.1:54321/ && exit 0
+            sleep 1
+          done
+          cat services.log
+          exit 1
+      - name: Backend tests
+        run: npm run test:backend
+      - name: Production build
+        run: npm run build
